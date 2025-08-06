@@ -1,0 +1,16 @@
+Reflecta- Your AI friend
+feature: UI/UX with with html/css, Ollama tinyllama , Json and ,Flask backend
+entry will be saved in json file. 
+Toggle theme option.
+backend logic:
+result = subprocess.run(
+            ["ollama", "run", "tinyllama"],
+            input=prompt,
+            text=True,
+            capture_output=True,
+            encoding='utf-8',
+            errors='replace'
+        )
+        output = result.stdout.strip().lower()
+        mood = output.split()[-1] if output else "Again"
+        return mood if mood.isalpha() else "Server timeout"

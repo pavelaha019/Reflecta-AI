@@ -1,0 +1,82 @@
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #f2f2f7;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    max-width: 800px;
+    margin: 40px auto;
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+h1, h2 {
+    text-align: center;
+    color: #4b0082;
+}
+
+.intro {
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 16px;
+    color: #333;
+}
+
+textarea {
+    width: 100%;
+    padding: 12px;
+    font-size: 15px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    resize: vertical;
+    margin-bottom: 20px;
+}
+
+button {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    background-color: #4b0082;
+    color: white;
+    border: none;
+    font-size: 16px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #36005e;
+}
+
+.response-box {
+    display: none;
+    margin-top: 20px;
+    background: #f3f3ff;
+    padding: 20px;
+    border-left: 5px solid #4b0082;
+    border-radius: 8px;
+}
+
+.response-box h2 {
+    margin-top: 0;
+    color: #4b0082;
+}
+
+.entry {
+    background: #f9f9f9;
+    border-left: 5px solid #ccc;
+    padding: 15px;
+    margin-top: 15px;
+    border-radius: 8px;
+}
+
+.reflection {
+    margin-top: 10px;
+    background: #eef;
+    padding: 10px;
+    border-radius: 6px;
+}

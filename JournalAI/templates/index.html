@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <title>Reflecta – AI Journal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/simplemde/latest/simplemde.min.css">
+  <script src="https://cdn.jsdelivr.net/simplemde/latest/simplemde.min.js"></script>
+  <style>
+    .dark body {
+      background-color: #1f2937;
+      color: #f3f4f6;
+    }
+    .dark .bg-white {
+      background-color: #374151 !important;
+    }
+    .dark .text-gray-900 {
+      color: #f9fafb !important;
+    }
+    .dark .text-gray-500 {
+      color: #9ca3af !important;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-500 text-white transition duration-300">
+
+  <div class="max-w-3xl mx-auto px-4 pt-10">
+    <div class="flex justify-between items-center mb-6">
+      <h1 class="text-4xl font-bold">Reflecta 🧠</h1>
+      <div class="space-x-2">
+        <button onclick="toggleTheme()" class="bg-white text-black px-4 py-1 rounded-md text-sm">Toggle Theme</button>
+        <button onclick="clearAllEntries()" class="bg-red-500 text-white px-4 py-1 rounded-md text-sm hover:bg-red-600">
+          🗑️ Clear All
+        </button>
+      </div>
+    </div>
+
+    <div class="bg-white bg-opacity-10 backdrop-blur p-6 rounded-lg shadow-lg mb-6">
+      <textarea id="journalInput"></textarea>
+
+      <button onclick="submitEntry()"
+        class="mt-4 bg-yellow-300 text-black font-semibold py-2 px-6 rounded-md hover:bg-yellow-400 transition">
+        Reflect ✨
+      </button>
+
+      <div id="responseArea" class="mt-6 text-sm"></div>
+    </div>
+
+    <h2 class="text-2xl font-semibold mb-4">📔 Your Entries</h2>
+
+    {% for entry in entries %}
+    <div class="bg-white bg-opacity-10 backdrop-blur-md rounded-lg p-4 mb-4 shadow-md">
+      <p class="text-sm text-pink-200 mb-2">{{ entry.date }}</p>
+      <div class="prose prose-sm prose-invert max-w-none">
+        {{ entry.text | safe }}
+      </div>
+      <div class="mt-3 p-3 bg-pink-100 text-gray-900 rounded-md">
+        <strong>Reflecta:</strong> {{ entry.reflection }}
+      </div>
+      <p class="text-sm italic text-pink-200 mt-2">Mood: {{ entry.mood }}</p>
+    </div>
+    {% endfor %}
+  </div>
+
+  <script>
+    let simplemde = new SimpleMDE({ element: document.getElementById("journalInput") });
+
+    function submitEntry() {
+      const entry = simplemde.value().trim();
+      if (!entry) {
+        alert("Please write something.");
+        return;
+      }
+
+      fetch("/reflect", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ entry })
+      })
+      .then(response => response.json())
+      .then(data => {
+        const area = document.getElementById("responseArea");
+        area.innerHTML = `
+          <div class="mt-4 bg-green-100 text-gray-900 p-4 rounded">
+            <p><strong>Reflecta:</strong> ${data.reply}</p>
+            <p class="text-sm italic text-gray-600 mt-1">Mood: ${data.mood}</p>
+          </div>
+        `;
+        simplemde.value("");
+        setTimeout(() => location.reload(), 2000);
+      })
+      .catch(err => {
+        alert("Something went wrong.");
+        console.error(err);
+      });
+    }
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      html.classList.toggle("dark");
+    }
+
+    function clearAllEntries() {
+      if (!confirm("Are you sure you want to delete all journal entries?")) return;
+
+      fetch("/clear", { method: "POST" })
+        .then(res => res.json())
+        .then(data => {
+          if (data.status === "cleared") {
+            alert("All entries cleared.");
+            location.reload();
+          }
+        })
+        .catch(err => {
+          alert("Failed to clear entries.");
+          console.error(err);
+        });
+    }
+  </script>
+
+</body>
+</html>
